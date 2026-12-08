@@ -6,10 +6,10 @@ export function initNav() {
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        // Sections without a nav link (hero, education) keep the previous highlight.
-        if (!e.isIntersecting || !links.has(e.target.id)) continue
+        // The hero clears the highlight; other sections without a link keep the previous one.
+        if (!e.isIntersecting || !(links.has(e.target.id) || e.target.id === 'top')) continue
         links.forEach((a) => a.classList.remove('active'))
-        links.get(e.target.id).classList.add('active')
+        links.get(e.target.id)?.classList.add('active')
       }
     },
     { rootMargin: '-45% 0px -50% 0px' },

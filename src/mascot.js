@@ -5,7 +5,36 @@ const LINES = [
   'psst... try the Konami code.',
   'click the logo. five times. fast.',
   'have you checked the 404 page?',
+  'zero frameworks went into me. just vanilla.',
+  "my eyes follow you. it's a feature.",
+  'works on my machine. i am the machine.',
+  "it's not a bug, it's an easter egg.",
+  'flutter or react native? yes.',
+  'i asked for a backend. i got a speech bubble.',
+  'i have memory now. no wait, that was the agents.',
+  'git commit -m "poked the mascot"',
+  'have you tried turning it off and on again?',
+  'scroll down. the problems are the fun part.',
+  '80 × 88 pixels of pure confidence.',
+  'no cookies here. i checked twice.',
+  'stop poking. ok, one more.',
+  'i run at 60fps when nobody is watching.',
 ]
+
+// A shuffled deck: every line once before any repeats, never the same one twice in a row.
+let deck = []
+function nextLine() {
+  if (!deck.length) {
+    const last = LINES.indexOf(nextLine.last)
+    deck = LINES.map((_, i) => i).filter((i) => i !== last)
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[deck[i], deck[j]] = [deck[j], deck[i]]
+    }
+    if (last >= 0) deck.splice(1 + Math.floor(Math.random() * deck.length), 0, last)
+  }
+  return (nextLine.last = LINES[deck.shift()])
+}
 const MAX_PUPIL_OFFSET = 3.5
 
 let say = () => {}
@@ -16,7 +45,6 @@ export function initMascot() {
   const btn = document.getElementById('mascot-btn')
   const bubble = document.getElementById('bubble')
   const pupils = [document.getElementById('pupil-l'), document.getElementById('pupil-r')]
-  let line = 0
   let hideTimer
 
   // Eyes follow the pointer.
@@ -40,5 +68,5 @@ export function initMascot() {
     hideTimer = setTimeout(() => (bubble.hidden = true), 3000)
   }
 
-  btn.addEventListener('click', () => say(LINES[line++ % LINES.length]))
+  btn.addEventListener('click', () => say(nextLine()))
 }
