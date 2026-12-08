@@ -2,13 +2,15 @@ import './fonts.js'
 import './style.css'
 import { initMascot, mascotSay } from './mascot.js'
 import { initReveal } from './reveal.js'
-import { initNav, initCardGlow } from './ui.js'
+import { initNav, initCardGlow, initAccordions, initHeroGlow } from './ui.js'
 import { onKonami } from './games/konami.js'
 import { onLogoClicks } from './games/logoClicks.js'
 
 initReveal()
 initNav()
 initCardGlow()
+initAccordions()
+initHeroGlow()
 initMascot()
 onKonami(() => import('./games/snake.js').then((m) => m.openSnake()))
 onLogoClicks(document.querySelector('.logo'), () => {

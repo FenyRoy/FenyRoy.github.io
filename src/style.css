@@ -110,9 +110,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   width: min(48rem, 90vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(200 241 105 / 0.14), transparent 70%);
+  background: radial-gradient(closest-side, rgb(200 241 105 / 0.16), transparent 70%);
   filter: blur(20px);
-  animation: drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: transform;
+  animation: breathe 6s ease-in-out infinite alternate;
 }
 .status {
   display: inline-flex;
@@ -128,6 +130,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   opacity: 0;
   animation: fade-up 0.8s var(--ease) 0.1s forwards;
 }
+.status strong { color: var(--fg); font-weight: 500; }
 .pulse { position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 2s ease-out infinite; }
 
@@ -195,7 +198,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- problems (expandable case studies) ---------- */
 .problems { border-top: 1px solid var(--line); }
-.problem { border-bottom: 1px solid var(--line); }
+.problem { border-bottom: 1px solid var(--line); overflow: hidden; }
 .problem summary {
   display: grid;
   grid-template-columns: 3rem 1fr auto 2rem;
@@ -212,11 +215,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .p-toggle { position: relative; width: 1.5rem; height: 1.5rem; border: 1px solid var(--line-2); border-radius: 50%; justify-self: end; transition: transform 0.4s var(--ease), background 0.2s, border-color 0.2s; }
 .p-toggle::before, .p-toggle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 9px; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
 .p-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
-.problem summary:hover .p-title, .problem[open] .p-title { color: var(--accent); }
-.problem summary:hover .p-num, .problem[open] .p-num { color: var(--accent); }
-.problem[open] .p-toggle { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.problem summary:hover .p-title, .problem[open]:not(.closing) .p-title { color: var(--accent); }
+.problem summary:hover .p-num, .problem[open]:not(.closing) .p-num { color: var(--accent); }
+.problem[open]:not(.closing) .p-toggle { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-.p-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0 3.5rem 2.25rem 4.25rem; animation: fade-up 0.5s var(--ease); }
+.p-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0 3.5rem 2.25rem 4.25rem; }
 .p-body h4 { margin: 0 0 0.5rem; font: 400 0.72rem/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
 .p-body p { color: var(--muted); font-size: 0.97rem; }
 .p-body .chips { grid-column: 1 / -1; margin-top: 0; }
@@ -363,7 +366,7 @@ kbd { padding: 0.1rem 0.45rem; border: 1px solid var(--line-2); border-bottom-wi
 @keyframes rise { to { transform: none; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes ping { to { transform: scale(3); opacity: 0; } }
-@keyframes drift { to { transform: translate(-8%, 6%) scale(1.1); } }
+@keyframes breathe { to { scale: 1.12; } }
 @keyframes bob { 50% { transform: translateY(-5px); } }
 @keyframes hop { 40% { transform: translateY(-22px) rotate(-6deg); } }
 @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.96); } }
