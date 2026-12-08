@@ -3,79 +3,202 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="description" content="Front-end engineer building for the web and apps." />
-    <title>Your Name — Front-end Engineer</title>
+    <meta name="description" content="Feny Roy, a senior software engineer building web and mobile products with React, Next.js, TypeScript and Flutter." />
+    <title>Feny Roy — Senior Software Engineer</title>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="grain" aria-hidden="true"></div>
+
     <header class="nav">
-      <a class="logo" href="#top">YN</a>
-      <nav aria-label="Primary">
+      <a class="logo" href="#top" aria-label="Feny Roy, back to top">FR<span>.</span></a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#work">Work</a>
-        <a href="#toolkit">Toolkit</a>
+        <a href="#toolkit" class="hide-sm">Toolkit</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
 
     <main id="main">
       <section id="top" class="hero">
-        <p class="eyebrow">&gt; hello, world</p>
-        <h1>Front-end engineer,<br />learning the back end.</h1>
-        <p class="lede">I build interfaces for the web and apps, and I'm picking up servers, APIs and data along the way.</p>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <p class="status"><span class="pulse" aria-hidden="true"></span>Senior Software Engineer at KeyValue</p>
+        <h1 class="display">
+          <span class="line"><span>Building products</span></span>
+          <span class="line"><span>for <em>web</em> &amp; <em>mobile</em>,</span></span>
+          <span class="line"><span>idea to production.</span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="lede">I'm Feny Roy. I build web and mobile products for startups with React, Next.js, TypeScript and Flutter, and I'm going deeper into backend and AI.</p>
+          <dl class="hero-meta">
+            <div><dt>Based in</dt><dd>Kerala, India</dd></div>
+            <div><dt>Experience</dt><dd>5+ years</dd></div>
+            <div><dt>Focus</dt><dd>Web · Mobile · AI</dd></div>
+          </dl>
+        </div>
       </section>
 
-      <section id="about" class="reveal">
-        <h2>About</h2>
-        <p class="statement">A short, plain bio goes here. What you build, what you care about, what you're learning.</p>
+      <section id="about" class="section reveal">
+        <header class="sec-head"><span class="sec-num">01</span><h2>About</h2></header>
+        <div class="about">
+          <p class="statement">I like building <em>scalable, user-centric</em> products, and I'm always learning the next thing.</p>
+          <div class="about-side">
+            <p>Over 5+ years I've worked across React, Next.js, TypeScript, React Native and Flutter, taking products from idea to production with cross-functional teams.</p>
+            <p>Outside work I'm an IEEE volunteer, public speaker and mentor who enjoys giving back to the developer community.</p>
+          </div>
+        </div>
         <ul class="stats">
-          <li><strong>3+</strong><span>years building UIs</span></li>
-          <li><strong>10+</strong><span>projects shipped</span></li>
-          <li><strong>1</strong><span>curious mindset</span></li>
+          <li><strong>5+</strong><span>years building web &amp; mobile apps</span></li>
+          <li><strong>4</strong><span>roles, trainee to senior, at KeyValue</span></li>
+          <li><strong>'23</strong><span>KeyCode hackathon runner-up</span></li>
         </ul>
       </section>
 
-      <section id="work" class="reveal">
-        <h2>Work</h2>
-        <div class="cards">
-          <article class="card">
-            <p class="meta">Web · 2026</p>
-            <h3>Project one</h3>
-            <p>One-line tagline with a concrete outcome.</p>
-            <ul class="chips"><li>JavaScript</li><li>CSS</li><li>Vite</li></ul>
+      <section id="experience" class="section reveal">
+        <header class="sec-head"><span class="sec-num">02</span><h2>Experience</h2></header>
+        <ol class="xp">
+          <li class="xp-item">
+            <p class="xp-date">Aug 2024 — Now</p>
+            <div>
+              <h3>Senior Software Engineer</h3>
+              <p class="xp-org">KeyValue Software Systems · Ernakulam</p>
+              <ul class="bullets">
+                <li>Built a telehealth app in React Native with doctor consultations, medicine ordering and video calls, integrating chat, payment and analytics, and handling complex call states across the native Android and iOS layers.</li>
+                <li>Delivered full-stack features on an AI-powered customer intelligence platform (React, Express.js).</li>
+                <li>Set up a greenfield Flutter project with clean architecture and shipped a working POC within a week.</li>
+                <li>Mentoring junior developers through code reviews, pair programming and internal training.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="xp-item">
+            <p class="xp-date">Jan 2023 — Jul 2024</p>
+            <div>
+              <h3>Software Engineer</h3>
+              <p class="xp-org">KeyValue Software Systems</p>
+              <ul class="bullets">
+                <li>Part of the founding dev team for a wealth management platform: the investor web app (Next.js), admin dashboard (React), marketing site (Eleventy) and mobile app (Flutter), from the ground up.</li>
+                <li>Built portfolio management, ESOP tools, deal workflows, KYC and demat modules.</li>
+                <li>Developed a Flutter SDK for payment integration, with documentation for external developers.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="xp-item">
+            <p class="xp-date">Nov 2021 — Dec 2022</p>
+            <div>
+              <h3>Associate Software Engineer</h3>
+              <p class="xp-org">KeyValue Software Systems</p>
+              <ul class="bullets">
+                <li>Frontend engineer across multiple products: built a crypto tax web app (React) and a logistics dispatch app (React Native) from scratch.</li>
+                <li>Shipped shipping flows, tiered pricing and deep linking on a Southeast Asian e-commerce platform.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="xp-item">
+            <p class="xp-date">Jul 2021 — Nov 2021</p>
+            <div>
+              <h3>Associate Software Engineer Trainee</h3>
+              <p class="xp-org">KeyValue Software Systems</p>
+              <ul class="bullets">
+                <li>Trained in React Native and Redux, and shipped production features to a live e-commerce app within the first month.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="xp-item">
+            <p class="xp-date">Jun 2019 — Jul 2020</p>
+            <div>
+              <h3>Co-Founder</h3>
+              <p class="xp-org">Gift Smile · Kothamangalam</p>
+            </div>
+          </li>
+          <li class="xp-item">
+            <p class="xp-date">2018 — Now</p>
+            <div>
+              <h3>IEEE volunteer</h3>
+              <p class="xp-org">Region 10 · Kerala Section · MACE Student Branch</p>
+              <ul class="bullets">
+                <li>Digital Strategist, IEEE Region 10 Young Professionals (2024–25).</li>
+                <li>Secretary, Industry Relations, IEEE Kerala Section (2024).</li>
+                <li>Chairperson, IEEE MACE Student Branch (2020–21), and mentor since 2021.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="work" class="section reveal">
+        <header class="sec-head"><span class="sec-num">03</span><h2>Selected work</h2></header>
+        <div class="bento">
+          <article class="card card-wide">
+            <div class="card-top"><span class="card-idx">01</span><span class="card-meta">Mobile · 2024</span></div>
+            <h3>Telehealth app</h3>
+            <p>Doctor consultations, medicine ordering and video calls, with chat, payment and analytics built in. Complex call states across React Native and native Android/iOS layers.</p>
+            <ul class="chips"><li>React Native</li><li>Android</li><li>iOS</li></ul>
           </article>
           <article class="card">
-            <p class="meta">App · 2025</p>
-            <h3>Project two</h3>
-            <p>One-line tagline with a concrete outcome.</p>
-            <ul class="chips"><li>React</li><li>Node</li></ul>
+            <div class="card-top"><span class="card-idx">02</span><span class="card-meta">SDK · 2023</span></div>
+            <h3>Flutter payment SDK</h3>
+            <p>A payment integration SDK with documentation for external developers.</p>
+            <ul class="chips"><li>Flutter</li><li>Dart</li></ul>
           </article>
           <article class="card">
-            <p class="meta">Web · 2025</p>
-            <h3>Project three</h3>
-            <p>One-line tagline with a concrete outcome.</p>
-            <ul class="chips"><li>TypeScript</li><li>APIs</li></ul>
+            <div class="card-top"><span class="card-idx">03</span><span class="card-meta">Assistant · 2018</span></div>
+            <h3>Takshak Buddy</h3>
+            <p>A Google Assistant action built with three friends for the college tech fest.</p>
+            <ul class="chips"><li>Google Assistant</li></ul>
+          </article>
+          <article class="card card-wide">
+            <div class="card-top"><span class="card-idx">04</span><span class="card-meta">Web + Mobile · 2023</span></div>
+            <h3>Wealth management platform</h3>
+            <p>Investor app, admin dashboard, marketing site and mobile app, built from the ground up by a founding team. Portfolio management, ESOP tools, deal workflows, KYC and demat.</p>
+            <ul class="chips"><li>Next.js</li><li>React</li><li>Flutter</li><li>Eleventy</li></ul>
           </article>
         </div>
       </section>
 
-      <section id="toolkit" class="reveal">
-        <h2>Toolkit</h2>
-        <ul class="chips big">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li>
-          <li>React</li><li>Vite</li><li>GSAP</li><li>Three.js</li>
-          <li>Node</li><li>SQL</li><li>Git</li>
-        </ul>
+      <section id="toolkit" class="section reveal">
+        <header class="sec-head"><span class="sec-num">04</span><h2>Toolkit</h2></header>
+        <div class="tools">
+          <div><h3>Languages</h3><ul><li>TypeScript</li><li>JavaScript</li><li>Dart</li></ul></div>
+          <div><h3>Web</h3><ul><li>React</li><li>Next.js</li><li>Redux</li><li>Eleventy</li></ul></div>
+          <div><h3>Mobile</h3><ul><li>React Native</li><li>Flutter</li><li>Android / iOS bridges</li></ul></div>
+          <div><h3>Backend &amp; more</h3><ul><li>Express.js</li><li>Debugging</li><li>AI-assisted engineering</li></ul></div>
+        </div>
       </section>
 
-      <section id="contact" class="reveal">
-        <h2>Contact</h2>
-        <p class="statement"><a href="mailto:you@example.com">you@example.com</a></p>
+      <section id="recognition" class="section reveal">
+        <header class="sec-head"><span class="sec-num">05</span><h2>Education &amp; recognition</h2></header>
+        <div class="awards">
+          <dl>
+            <div><dt>2021</dt><dd><strong>B.Tech, Computer Science</strong><span>Mar Athanasius College of Engineering</span></dd></div>
+            <div><dt>2023</dt><dd><strong>KeyCode runner-up</strong><span>KeyValue's annual hackathon</span></dd></div>
+          </dl>
+          <dl>
+            <div><dt>2020</dt><dd><strong>Becoming an Entrepreneur</strong><span>MITx on edX</span></dd></div>
+            <div><dt>2020</dt><dd><strong>Introduction to Web Development</strong><span>UC Davis</span></dd></div>
+            <div><dt>2020</dt><dd><strong>Machine Learning for All</strong><span>University of London</span></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact reveal">
+        <p class="sec-num">06 — Contact</p>
+        <h2 class="contact-title">Let's build<br />something <em>good</em>.</h2>
+        <ul class="contact-links">
+          <li><a href="https://www.linkedin.com/in/feny-roy/" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/FenyRoy" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </section>
     </main>
 
-    <footer class="foot">© 2026 Your Name</footer>
+    <footer class="foot">
+      <span>© 2026 Feny Roy</span>
+      <span class="foot-hint" title="try it">↑ ↑ ↓ ↓ ← → ← → B A</span>
+      <span>Built with vanilla JS</span>
+    </footer>
 
     <div class="mascot" id="mascot">
       <p class="bubble" id="bubble" role="status" aria-live="polite" hidden></p>

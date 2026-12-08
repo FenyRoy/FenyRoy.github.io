@@ -3,18 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0a0a" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="noindex" />
     <title>404 — Page not found</title>
   </head>
   <body class="nf">
+    <div class="grain" aria-hidden="true"></div>
     <main class="nf-main">
-      <p class="eyebrow">&gt; 404</p>
-      <h1>This page ran away.</h1>
-      <p class="lede">Catch it? Jump the bugs. <kbd>Space</kbd>, <kbd>↑</kbd> or tap to jump.</p>
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="display">This page <em>ran away.</em></h1>
+      <p class="lede">Catch it? Jump the bugs with <kbd>Space</kbd>, <kbd>↑</kbd> or a tap.</p>
       <canvas id="runner" width="640" height="180" aria-label="Runner mini game"></canvas>
       <p class="runner-score">score <span id="runner-score">0</span> · best <span id="runner-best">0</span></p>
-      <p><a id="home" href="/">← back home</a></p>
+      <a id="home" class="nf-home" href="/">← Back home</a>
     </main>
     <script type="module" src="/src/notfound.js"></script>
   </body>

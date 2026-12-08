@@ -72,20 +72,20 @@ export function startRunner(canvas, scoreEl, bestEl) {
   }
 
   function draw() {
-    ctx.fillStyle = '#07070a'
+    ctx.fillStyle = '#0a0a0a'
     ctx.fillRect(0, 0, W, H)
-    ctx.fillStyle = '#24242b'
+    ctx.fillStyle = 'rgba(255,255,255,0.12)'
     ctx.fillRect(0, GROUND, W, 2)
 
     // mascot
-    ctx.fillStyle = '#131317'
+    ctx.fillStyle = '#181818'
     ctx.strokeStyle = accent
     ctx.lineWidth = 2
     ctx.beginPath()
     ctx.roundRect(PLAYER.x, y, PLAYER.size, PLAYER.size, 7)
     ctx.fill()
     ctx.stroke()
-    ctx.fillStyle = '#ececf1'
+    ctx.fillStyle = '#f1efe9'
     ctx.fillRect(PLAYER.x + 7, y + 9, 5, 7)
     ctx.fillRect(PLAYER.x + 17, y + 9, 5, 7)
 
@@ -94,8 +94,8 @@ export function startRunner(canvas, scoreEl, bestEl) {
     for (const o of obstacles) ctx.fillRect(o.x, GROUND - o.h, o.w, o.h)
 
     if (state !== 'running') {
-      ctx.fillStyle = '#ececf1'
-      ctx.font = '16px ui-monospace, monospace'
+      ctx.fillStyle = '#f1efe9'
+      ctx.font = '15px "Geist Mono Variable", ui-monospace, monospace'
       ctx.textAlign = 'center'
       ctx.fillText(state === 'over' ? 'caught! jump to retry' : 'jump to start', W / 2, 80)
     }

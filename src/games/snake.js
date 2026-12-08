@@ -76,7 +76,7 @@ export function openSnake() {
   }
 
   function draw() {
-    ctx.fillStyle = '#07070a'
+    ctx.fillStyle = '#0a0a0a'
     ctx.fillRect(0, 0, CELLS * SIZE, CELLS * SIZE)
     ctx.fillStyle = '#ff6b8a'
     ctx.fillRect(food[0] * SIZE + 2, food[1] * SIZE + 2, SIZE - 4, SIZE - 4)
@@ -86,7 +86,7 @@ export function openSnake() {
       ctx.fillStyle = 'rgba(0,0,0,.7)'
       ctx.fillRect(0, 0, CELLS * SIZE, CELLS * SIZE)
       ctx.fillStyle = '#fff'
-      ctx.font = '16px ui-monospace, monospace'
+      ctx.font = '15px "Geist Mono Variable", ui-monospace, monospace'
       ctx.textAlign = 'center'
       ctx.fillText(`game over · ${score}`, (CELLS * SIZE) / 2, (CELLS * SIZE) / 2)
       ctx.fillText('Enter to retry', (CELLS * SIZE) / 2, (CELLS * SIZE) / 2 + 24)

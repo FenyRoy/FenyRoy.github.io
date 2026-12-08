@@ -1,3 +1,4 @@
+import './fonts.js'
 import './style.css'
 import { startRunner } from './games/runner.js'
 
