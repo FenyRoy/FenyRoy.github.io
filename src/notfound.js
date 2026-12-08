@@ -1,6 +1,9 @@
 import './fonts.js'
 import './style.css'
 import { startRunner } from './games/runner.js'
+import { initFlipText } from './flip.js'
+
+initFlipText('.nf-main .display')
 
 startRunner(
   document.getElementById('runner'),

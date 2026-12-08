@@ -3,9 +3,11 @@ import './style.css'
 import { initMascot, mascotSay } from './mascot.js'
 import { initReveal } from './reveal.js'
 import { initNav, initCardGlow, initAccordions, initHeroGlow } from './ui.js'
+import { initFlipText } from './flip.js'
 import { onKonami } from './games/konami.js'
 import { onLogoClicks } from './games/logoClicks.js'
 
+initFlipText('.hero .display, .sec-head h2, .contact-title')
 initReveal()
 initNav()
 initCardGlow()
