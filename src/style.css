@@ -1,0 +1,125 @@
+:root {
+  --bg: #0b0b0d;
+  --surface: #131317;
+  --line: #24242b;
+  --fg: #ececf1;
+  --muted: #8b8b97;
+  --accent: #7cf5c8;
+  --max: 64rem;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1.0625rem/1.6 system-ui, sans-serif;
+}
+
+a { color: inherit; }
+a:hover, a:focus-visible { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--bg); padding: 0.5rem; }
+
+/* nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem clamp(1rem, 5vw, 3rem);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(8px);
+}
+.nav nav { display: flex; gap: 1.5rem; }
+.nav a { text-decoration: none; }
+.logo { font-weight: 700; }
+
+/* layout */
+main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(1rem, 5vw, 3rem); }
+section { padding: 6rem 0; scroll-margin-top: 3rem; }
+
+/* hero */
+.hero { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+.eyebrow { color: var(--accent); font-family: ui-monospace, monospace; }
+h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1.05; margin: 0.5rem 0 1.5rem; letter-spacing: -0.02em; }
+.lede { max-width: 36rem; color: var(--muted); font-size: 1.2rem; }
+h2 { margin: 0 0 1.5rem; color: var(--muted); font-weight: 500; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em; }
+h3 { margin: 0.25rem 0; font-size: 1.25rem; }
+.statement { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.3; max-width: 40rem; margin: 0 0 2rem; }
+
+/* stats */
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.stats li { flex: 1 1 10rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.stats strong { display: block; font-size: 2rem; color: var(--accent); }
+.stats span { color: var(--muted); }
+
+/* cards */
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card { padding: 1.5rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); transition: transform 0.2s, border-color 0.2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.card p { margin: 0.25rem 0; }
+.meta { color: var(--muted); font-size: 0.85rem; font-family: ui-monospace, monospace; }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.chips li { padding: 0.2rem 0.7rem; border: 1px solid var(--line); border-radius: 99px; font-size: 0.85rem; color: var(--muted); }
+.chips.big { margin: 0; }
+.chips.big li { font-size: 1rem; padding: 0.4rem 1rem; }
+
+.foot { padding: 3rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+/* scroll reveal (only active when JS has marked the page) */
+.js-reveal .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+
+/* mascot */
+.mascot { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 15; display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+.mascot-btn { background: none; border: 0; padding: 0; cursor: pointer; animation: bob 3s ease-in-out infinite; }
+.mascot.hop .mascot-btn { animation: hop 0.5s ease-out; }
+.mascot-btn:hover .ant-tip { fill: #fff; }
+.bubble { margin: 0; max-width: 14rem; padding: 0.5rem 0.8rem; border: 1px solid var(--accent); border-radius: 0.8rem 0.8rem 0 0.8rem; background: var(--surface); font-size: 0.9rem; }
+.bubble[hidden] { display: none; }
+
+.body { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; }
+.screen { fill: #07070a; }
+.eye { fill: var(--fg); }
+.pupil { fill: #07070a; }
+.ant { stroke: var(--accent); stroke-width: 2.5; }
+.ant-tip { fill: var(--accent); transition: fill 0.2s; }
+.foot-l, .foot-r { fill: var(--accent); }
+
+@keyframes bob { 50% { transform: translateY(-5px); } }
+@keyframes hop { 40% { transform: translateY(-22px) rotate(-6deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mascot-btn, .mascot.hop .mascot-btn { animation: none; }
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  .card { transition: none; }
+}
+
+/* easter-egg game overlay */
+.game { width: min(92vw, 22rem); border: 1px solid var(--accent); border-radius: 1rem; background: var(--surface); color: var(--fg); padding: 1rem; text-align: center; font-family: ui-monospace, monospace; }
+.game::backdrop { background: rgb(0 0 0 / 0.7); }
+.game canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 0.5rem; touch-action: none; }
+.game-title { margin: 0 0 0.75rem; color: var(--accent); }
+.game-hint { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.75rem; }
+
+/* 404 page */
+.nf-main { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.nf-main canvas { width: 100%; max-width: 40rem; height: auto; margin-top: 1.5rem; border: 1px solid var(--line); border-radius: 0.75rem; touch-action: manipulation; cursor: pointer; }
+.runner-score { font-family: ui-monospace, monospace; color: var(--muted); }
+kbd { padding: 0.1rem 0.4rem; border: 1px solid var(--line); border-radius: 0.3rem; font-size: 0.85em; }
+
+/* bug hunt */
+.bug { position: fixed; z-index: 30; padding: 0; border: 0; background: none; font-size: 2rem; line-height: 1; cursor: crosshair; transform: translate(-50%, -50%); animation: scurry 0.4s ease-in-out infinite alternate; }
+.bug-hud { position: fixed; top: 4rem; left: 50%; z-index: 30; transform: translateX(-50%); padding: 0.4rem 1rem; border: 1px solid var(--accent); border-radius: 99px; background: var(--surface); font-family: ui-monospace, monospace; font-size: 0.9rem; }
+@keyframes scurry { to { transform: translate(-50%, -50%) rotate(12deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .bug { animation: none; } }
