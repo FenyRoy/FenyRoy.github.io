@@ -1,3 +1,5 @@
+import { setPace, sfx, startMusic, stopMusic } from './music.js'
+
 const W = 640
 const H = 180
 const GROUND = 150
@@ -26,8 +28,14 @@ export function startRunner(canvas, scoreEl, bestEl) {
 
   const jump = () => {
     if (state === 'over') reset()
-    if (state === 'ready') state = 'running'
-    if (y >= GROUND - PLAYER.size) vy = JUMP_V
+    if (state === 'ready') {
+      state = 'running'
+      startMusic('runner')
+    }
+    if (y >= GROUND - PLAYER.size) {
+      vy = JUMP_V
+      sfx('jump')
+    }
   }
 
   addEventListener('keydown', (e) => {
@@ -46,6 +54,7 @@ export function startRunner(canvas, scoreEl, bestEl) {
 
     played += dt
     speed = START_SPEED + (MAX_SPEED - START_SPEED) * Math.min(1, played / RAMP_FRAMES)
+    setPace(played / RAMP_FRAMES)
     // Spawn gaps are constant in time, so every jump stays clearable as speed grows.
     if ((nextSpawn -= dt) <= 0) {
       const h = 22 + Math.random() * 22
@@ -66,6 +75,8 @@ export function startRunner(canvas, scoreEl, bestEl) {
     )
     if (hit) {
       state = 'over'
+      stopMusic()
+      sfx('hit')
       best = Math.max(best, Math.floor(score))
       bestEl.textContent = best
     }

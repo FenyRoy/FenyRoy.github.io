@@ -1,6 +1,9 @@
+import { setPace, sfx, startMusic, stopMusic } from './music.js'
+
 const CELLS = 20
 const SIZE = 16
 const TICK_MS = 110
+const SCORE_FOR_MAX_PACE = 25 // snake never speeds up, so the music builds with the score
 const DIRS = {
   ArrowUp: [0, -1], w: [0, -1],
   ArrowDown: [0, 1], s: [0, 1],
@@ -16,7 +19,7 @@ function build() {
   dialog.innerHTML = `
     <p class="game-title">snake <span id="snake-score">0</span></p>
     <canvas width="${CELLS * SIZE}" height="${CELLS * SIZE}"></canvas>
-    <p class="game-hint">arrows / WASD / swipe · Enter to restart · Esc to close</p>`
+    <p class="game-hint">arrows / WASD / swipe · Enter to restart · M to mute · Esc to close</p>`
   document.body.append(dialog)
   return dialog
 }
@@ -43,6 +46,7 @@ export function openSnake() {
     over = false
     scoreEl.textContent = 0
     spawnFood()
+    startMusic('snake', d)
     clearInterval(timer)
     timer = null
   }
@@ -60,6 +64,8 @@ export function openSnake() {
       snake.some(([x, y]) => x === head[0] && y === head[1])
     if (hit) {
       over = true
+      stopMusic()
+      sfx('crash')
       clearInterval(timer)
       timer = null
       draw()
@@ -68,6 +74,8 @@ export function openSnake() {
     snake.unshift(head)
     if (head[0] === food[0] && head[1] === food[1]) {
       scoreEl.textContent = ++score
+      sfx('eat')
+      setPace(score / SCORE_FOR_MAX_PACE)
       spawnFood()
     } else {
       snake.pop()
@@ -111,7 +119,7 @@ export function openSnake() {
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return
     turn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)])
   }, { signal, passive: true })
-  d.addEventListener('close', () => { clearInterval(timer); ac.abort() }, { once: true })
+  d.addEventListener('close', () => { clearInterval(timer); ac.abort(); stopMusic() }, { once: true })
 
   reset()
   draw()

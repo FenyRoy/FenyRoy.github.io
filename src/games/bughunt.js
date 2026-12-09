@@ -1,3 +1,5 @@
+import { setPace, sfx, startMusic, stopMusic } from './music.js'
+
 const DURATION_MS = 20000
 // Starts gentle, ramps up over the round.
 const SPAWN_MS = [1100, 380] // [start, end] delay between bugs
@@ -11,6 +13,7 @@ let running = false
 export function startBugHunt(onDone) {
   if (running) return
   running = true
+  startMusic('bughunt')
 
   let score = 0
   const start = Date.now()
@@ -37,6 +40,7 @@ export function startBugHunt(onDone) {
     bug.style.top = `${MARGIN + Math.random() * (innerHeight - MARGIN * 2)}px`
     bug.addEventListener('click', () => {
       score++
+      sfx('squash')
       bug.remove()
       renderHud()
     })
@@ -51,13 +55,18 @@ export function startBugHunt(onDone) {
   }
   next()
 
-  const clock = setInterval(renderHud, 250)
+  const clock = setInterval(() => {
+    renderHud()
+    setPace(progress())
+  }, 250)
   setTimeout(() => {
     clearTimeout(spawner)
     clearInterval(clock)
     hud.remove()
     document.querySelectorAll('.bug').forEach((b) => b.remove())
     running = false
+    stopMusic()
+    sfx('done')
     onDone(score)
   }, DURATION_MS)
 }

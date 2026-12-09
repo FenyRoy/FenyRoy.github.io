@@ -15,6 +15,18 @@ export function initNav() {
     { rootMargin: '-45% 0px -50% 0px' },
   )
   document.querySelectorAll('main section[id]').forEach((s) => io.observe(s))
+
+  // In-page links scroll to their section without adding #section to the URL.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]')
+    const target = a && document.getElementById(a.getAttribute('href').slice(1))
+    if (!target) return
+    e.preventDefault()
+    target.scrollIntoView() // smooth via CSS scroll-behavior
+    // Move focus too, as the native jump would (keeps the skip link useful).
+    if (!target.matches('a, button, input, [tabindex]')) target.setAttribute('tabindex', '-1')
+    target.focus({ preventScroll: true })
+  })
 }
 
 // Soft glow that follows the pointer inside each card.
