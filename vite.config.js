@@ -25,21 +25,24 @@ const notFoundPage = {
   name: 'not-found-page',
   // Braces matter: a returned function would be run by Vite as a post-middleware hook.
   configureServer(server) {
-    server.middlewares.use(serve404(server.config.root, server.config.base))
+    server.middlewares.use(serve404([server.config.root, server.config.publicDir], server.config.base))
   },
   configurePreviewServer(server) {
     const dist = path.resolve(server.config.root, server.config.build.outDir)
-    server.middlewares.use(serve404(dist, server.config.base))
+    server.middlewares.use(serve404([dist], server.config.base))
   },
 }
 
-function serve404(root, base) {
+function serve404(roots, base) {
   return (req, _res, next) => {
     if (!req.headers.accept?.includes('text/html')) return next()
     const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).slice(base.length - 1)
-    const file = path.join(root, rel)
     const exists = (f) => fs.existsSync(f) && fs.statSync(f).isFile()
-    if (!(exists(file) || exists(path.join(file, 'index.html')))) req.url = `${base}404.html`
+    const found = roots.some((root) => {
+      const file = path.join(root, rel)
+      return exists(file) || exists(path.join(file, 'index.html'))
+    })
+    if (!found) req.url = `${base}404.html`
     next()
   }
 }

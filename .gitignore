@@ -4,3 +4,7 @@ dist
 .env.*
 !.env.example
 .DS_Store
+
+# taste skill working files
+.taste-skill
+shots

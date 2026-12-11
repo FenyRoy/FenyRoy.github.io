@@ -206,7 +206,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .problem { border-bottom: 1px solid var(--line); overflow: hidden; }
 .problem summary {
   display: grid;
-  grid-template-columns: 3rem 2.75rem 1fr auto 2rem;
+  grid-template-columns: 2.75rem 1fr auto 2rem;
   align-items: center;
   gap: 1.25rem;
   padding: 1.75rem 0;
@@ -214,21 +214,20 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   list-style: none;
 }
 .problem summary::-webkit-details-marker { display: none; }
-.p-num { font: 400 0.8rem/1 var(--mono); color: var(--dim); transition: color 0.2s; }
+.problem summary:focus-visible { outline-offset: -2px; } /* .problem clips anything outside */
 .p-title { font-size: clamp(1.2rem, 2.4vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.2; transition: color 0.2s; }
 .p-tag { font: 400 0.75rem/1 var(--mono); color: var(--dim); white-space: nowrap; }
 .p-toggle { position: relative; width: 1.5rem; height: 1.5rem; border: 1px solid var(--line-2); border-radius: 50%; justify-self: end; transition: transform 0.4s var(--ease), background 0.2s, border-color 0.2s; }
 .p-toggle::before, .p-toggle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 9px; height: 1px; background: currentColor; transform: translate(-50%, -50%); }
 .p-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
 .problem summary:hover .p-title, .problem[open]:not(.closing) .p-title { color: var(--accent); }
-.problem summary:hover .p-num, .problem[open]:not(.closing) .p-num { color: var(--accent); }
 .p-ico { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: 0.8rem; color: var(--muted); transition: border-color 0.2s, color 0.2s, background 0.2s; }
 .p-ico .ico { width: 1.35rem; height: 1.35rem; }
 .problem summary:hover .p-ico, .problem[open]:not(.closing) .p-ico { border-color: rgb(200 241 105 / 0.4); background: rgb(200 241 105 / 0.06); color: var(--fg); }
 .problem[open]:not(.closing) .p-toggle { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 
-.p-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0 3.5rem 2.25rem 8.25rem; }
-.p-body h4 { margin: 0 0 0.5rem; font: 400 0.72rem/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.p-body { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0 3.5rem 2.25rem 4rem; } /* lines up with the title */
+.p-body h3 { margin: 0 0 0.5rem; font: 400 0.72rem/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; }
 .p-body p { color: var(--muted); font-size: 0.97rem; }
 .p-body .chips { grid-column: 1 / -1; margin-top: 0; }
 
@@ -237,10 +236,9 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .aside { margin-top: 2rem; color: var(--muted); font-size: 0.95rem; }
 
 /* ---------- how I work ---------- */
-.principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 6vw, 5rem); list-style: none; margin: 0; padding: 0; counter-reset: p; }
-.principles li { position: relative; padding: 1.75rem 0; border-top: 1px solid var(--line); counter-increment: p; }
+.principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(2rem, 6vw, 5rem); list-style: none; margin: 0; padding: 0; }
+.principles li { position: relative; padding: 1.75rem 0; border-top: 1px solid var(--line); }
 .principles h3 { font: italic 400 clamp(1.75rem, 3.2vw, 2.4rem)/1.1 var(--serif); letter-spacing: -0.01em; }
-.principles h3::before { content: counter(p, decimal-leading-zero); display: block; margin-bottom: 0.75rem; font: 400 0.75rem/1 var(--mono); color: var(--accent); }
 .principles p { margin-top: 0.75rem; color: var(--muted); max-width: 30rem; }
 .pr-ico { position: absolute; top: 1.6rem; right: 0; width: 2.5rem; height: 2.5rem; color: var(--muted); transition: color 0.3s, transform 0.4s var(--ease); }
 .principles li:hover .pr-ico { color: var(--fg); transform: rotate(-8deg) scale(1.08); }
@@ -319,7 +317,7 @@ em .ch { --face: var(--accent); --back: var(--fg); --back-ink: var(--bg); }
    resting frame is the finished drawing, and the heartbeat redraws on each entry. */
 .card:not(:hover) .art * { animation: none; }
 .tools h3 { font: 400 0.75rem/1 var(--mono); color: var(--dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.25rem; }
-.tools ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 1.05rem; }
+.tools ul { text-wrap: pretty; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 1.05rem; }
 
 /* ---------- education & recognition ---------- */
 .awards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 6vw, 5rem); }
@@ -455,8 +453,8 @@ kbd { padding: 0.1rem 0.45rem; border: 1px solid var(--line-2); border-bottom-wi
   .now { grid-template-columns: 1fr 1fr; }
   .now .card:last-child { grid-column: 1 / -1; }
   .p-body { grid-template-columns: 1fr; gap: 1.25rem; padding-right: 0; }
-  .problem summary { grid-template-columns: 2.5rem 2.75rem 1fr 2rem; }
-  .p-body { padding-left: 7.75rem; }
+  .problem summary { grid-template-columns: 2.75rem 1fr 2rem; }
+  .p-body { padding-left: 4rem; }
   .p-tag { display: none; }
 }
 
@@ -470,7 +468,6 @@ kbd { padding: 0.1rem 0.45rem; border: 1px solid var(--line-2); border-bottom-wi
   .card-top { padding-bottom: 2rem; }
   .p-body { padding-left: 0; }
   .problem summary { grid-template-columns: 2.5rem 1fr 1.75rem; gap: 0.9rem; }
-  .p-num { display: none; }
   .p-ico { width: 2.5rem; height: 2.5rem; }
   .principles { grid-template-columns: 1fr; }
   .path ol { grid-template-columns: 1fr 1fr; row-gap: 1.75rem; border-top: 0; }
@@ -490,6 +487,11 @@ kbd { padding: 0.1rem 0.45rem; border: 1px solid var(--line-2); border-bottom-wi
   .mascot { right: 0.75rem; bottom: 0.75rem; }
   .mascot-btn svg { width: 52px; height: auto; }
   .bubble { max-width: min(15rem, 70vw); }
+}
+
+/* 44px tap targets on touch screens */
+@media (pointer: coarse) {
+  :where(.logo, .nav-links a) { display: inline-flex; align-items: center; min-height: 44px; } /* :where keeps .hide-sm winning */
 }
 
 /* the Konami code needs a keyboard */
